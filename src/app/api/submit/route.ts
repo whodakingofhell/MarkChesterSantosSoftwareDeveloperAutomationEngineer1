@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { checkRateLimit } from "@/lib/rate-limit";
 import { sanitizeDiscordInput, sanitizeForDisplay } from "@/lib/sanitize";
-import { verifySignature, isTimestampFresh, hashForLog } from "@/lib/crypto";
+import { isTimestampFresh, hashForLog } from "@/lib/crypto";
 import { sendBookingConfirmation } from "@/lib/email";
 import { captureError } from "@/lib/sentry";
 
@@ -224,19 +224,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Session expired. Please refresh and try again." }, { status: 400 });
   }
 
-  if (data.signature) {
-    const payloadForSig = JSON.stringify({
-      email: data.email,
-      services: data.services,
-      total: data.total,
-      receiptNumber: data.receiptNumber,
-    });
-    if (!verifySignature(payloadForSig, data.clientTimestamp, data.signature)) {
-      console.warn(`[Security] Tampered payload from IP ${hashForLog(ip)}`);
-      captureError(new Error("Tampered payload"), { ip: hashForLog(ip), receipt: data.receiptNumber });
-      return NextResponse.json({ error: "Request integrity check failed" }, { status: 403 });
-    }
+  // Prices are fixed on the server. A browser can't change what the booking says it costs.
+  // (This replaces the old browser-side HMAC: its key shipped to every visitor, so it proved nothing.)
+  const PRICE_PER_SERVICE = 500;
+  const expectedSubtotal = new Set(data.services).size * PRICE_PER_SERVICE;
+  if (data.subtotal !== expectedSubtotal || data.total !== expectedSubtotal + data.tip) {
+    console.warn(`[security] price_mismatch ${JSON.stringify({ ip: hashForLog(ip), receipt: data.receiptNumber })}`);
+    return NextResponse.json({ error: "The price didn't match. Please refresh and try again." }, { status: 400 });
   }
+
 
   const turnstileOk = await verifyTurnstile(data.turnstileToken, ip);
   if (!turnstileOk) {

@@ -31,7 +31,6 @@ import { TurnstileWidget } from "@/components/turnstile";
 
 const APP_NAME = "LicenseDesk";
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
-const HMAC_SECRET = process.env.NEXT_PUBLIC_HMAC_SECRET || "";
 
 const TIME_SLOTS = [
   "8:00 AM","9:00 AM","10:00 AM","11:00 AM","12:00 PM",
@@ -54,21 +53,6 @@ function generateReceiptNumber(): string {
   const day = String(d.getDate()).padStart(2, "0");
   const rand = String(Math.floor(1000 + Math.random() * 9000));
   return `LD-${y}${m}${day}-${rand}`;
-}
-
-async function signPayload(payload: string, timestamp: number): Promise<string> {
-  if (!HMAC_SECRET) return "";
-  const encoder = new TextEncoder();
-  const data = encoder.encode(`${timestamp}:${payload}`);
-  const key = await crypto.subtle.importKey(
-    "raw",
-    encoder.encode(HMAC_SECRET),
-    { name: "HMAC", hash: "SHA-256" },
-    false,
-    ["sign"]
-  );
-  const sig = await crypto.subtle.sign("HMAC", key, data);
-  return Array.from(new Uint8Array(sig)).map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
 const formSchema = z.object({
@@ -225,18 +209,7 @@ export default function Home() {
       signature: "",
     };
 
-    try {
-      const payloadForSign = JSON.stringify({
-        email: data.email,
-        services: payload.services,
-        total,
-        receiptNumber,
-      });
-      payload.signature = await signPayload(payloadForSign, clientTimestamp);
-    } catch {
-      payload.signature = "";
-    }
-
+    // The server recomputes the price itself, so no browser-side signature is needed.
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
 
