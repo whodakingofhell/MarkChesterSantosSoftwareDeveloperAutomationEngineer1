@@ -10,7 +10,7 @@
     "audit:fix": "npm audit fix"
   },
   "overrides": {
-    "postcss": "8.5.10"
+    "postcss": "^8.5.35"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.1.1",
@@ -31,7 +31,7 @@
     "resend": "^6.17.2",
     "sonner": "^2.0.0",
     "tailwind-merge": "^3.0.0",
-    "zod": "^3.24.0"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
