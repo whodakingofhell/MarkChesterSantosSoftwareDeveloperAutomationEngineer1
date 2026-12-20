@@ -273,12 +273,12 @@ export default function Home() {
                 <span className="font-bold text-xs uppercase tracking-wider" style={{ color: "#868E96" }}>Receipt</span>
                 <span className="ml-auto font-mono text-xs" style={{ color: "#868E96" }} suppressHydrationWarning>{receiptNumber}</span>
               </div>
-              {serviceWin && <div className="flex justify-between py-1"><span>Windows Activation</span><span>\u20B1500</span></div>}
-              {serviceOff && <div className="flex justify-between py-1"><span>Office Activation</span><span>\u20B1500</span></div>}
-              {tipNum > 0 && <div className="flex justify-between py-1"><span>Tip</span><span>\u20B1{tipNum}</span></div>}
+              {serviceWin && <div className="flex justify-between py-1"><span>Windows Activation</span><span>₱500</span></div>}
+              {serviceOff && <div className="flex justify-between py-1"><span>Office Activation</span><span>₱500</span></div>}
+              {tipNum > 0 && <div className="flex justify-between py-1"><span>Tip</span><span>₱{tipNum}</span></div>}
               <div className="flex justify-between pt-3 mt-2 border-t font-bold text-base" style={{ borderColor: "#DEE2E6" }}>
                 <span>Total Paid</span>
-                <span style={{ color: "#FF6B35" }}>\u20B1{total}</span>
+                <span style={{ color: "#FF6B35" }}>₱{total}</span>
               </div>
             </div>
             <p className="text-xs mb-6" style={{ color: "#868E96" }}>
@@ -373,7 +373,7 @@ export default function Home() {
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-semibold">Windows Activation</span>
-                            <span className="text-sm font-bold" style={{ color: "#FF6B35" }}>\u20B1500</span>
+                            <span className="text-sm font-bold" style={{ color: "#FF6B35" }}>₱500</span>
                           </div>
                           <p className="text-xs mt-0.5" style={{ color: "#868E96" }}>Windows 10 / 11</p>
                         </div>
@@ -383,7 +383,7 @@ export default function Home() {
                         <div className="flex-1">
                           <div className="flex items-center justify-between">
                             <span className="text-sm font-semibold">Office Activation</span>
-                            <span className="text-sm font-bold" style={{ color: "#FF6B35" }}>\u20B1500</span>
+                            <span className="text-sm font-bold" style={{ color: "#FF6B35" }}>₱500</span>
                           </div>
                           <p className="text-xs mt-0.5" style={{ color: "#868E96" }}>Microsoft 365 / Office</p>
                         </div>
@@ -392,9 +392,9 @@ export default function Home() {
 
                     {subtotal > 0 && (
                       <div className="rounded-lg border p-3 text-sm" style={{ borderColor: "#DEE2E6", backgroundColor: "#F8F9FA" }}>
-                        <div className="flex justify-between py-0.5"><span style={{ color: "#868E96" }}>Subtotal</span><span className="font-medium">\u20B1{subtotal}</span></div>
-                        {tipNum > 0 && <div className="flex justify-between py-0.5"><span style={{ color: "#868E96" }}>Tip</span><span>\u20B1{tipNum}</span></div>}
-                        <div className="flex justify-between pt-2 mt-1 border-t font-bold text-base" style={{ borderColor: "#DEE2E6" }}><span>Total</span><span style={{ color: "#FF6B35" }}>\u20B1{total}</span></div>
+                        <div className="flex justify-between py-0.5"><span style={{ color: "#868E96" }}>Subtotal</span><span className="font-medium">₱{subtotal}</span></div>
+                        {tipNum > 0 && <div className="flex justify-between py-0.5"><span style={{ color: "#868E96" }}>Tip</span><span>₱{tipNum}</span></div>}
+                        <div className="flex justify-between pt-2 mt-1 border-t font-bold text-base" style={{ borderColor: "#DEE2E6" }}><span>Total</span><span style={{ color: "#FF6B35" }}>₱{total}</span></div>
                       </div>
                     )}
 
@@ -440,7 +440,7 @@ export default function Home() {
                     {subtotal > 0 && (
                       <div className="rounded-lg border-2 p-3 text-center" style={{ borderColor: "#FF6B35", backgroundColor: "#fff7ed" }}>
                         <span className="text-xs font-medium" style={{ color: "#868E96" }}>Amount to Pay</span>
-                        <div className="text-2xl font-bold mt-0.5" style={{ color: "#FF6B35" }}>\u20B1{total}</div>
+                        <div className="text-2xl font-bold mt-0.5" style={{ color: "#FF6B35" }}>₱{total}</div>
                       </div>
                     )}
 
@@ -503,7 +503,7 @@ export default function Home() {
                       </div>
                       {tipVal === "custom" && (
                         <div className="relative w-32 mt-1">
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm" style={{ color: "#868E96" }}>\u20B1</span>
+                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm" style={{ color: "#868E96" }}>₱</span>
                           <Input placeholder="0" {...register("customTipAmount")} className="h-9 rounded-lg text-sm pl-8" style={{ borderColor: "#DEE2E6" }} type="number" min="0" />
                         </div>
                       )}
@@ -588,7 +588,7 @@ export default function Home() {
               </div>
               {total > 0 && (
                 <>
-                  <p className="text-center text-sm font-medium" style={{ color: "#1B2A4A" }}>Pay: <span className="font-bold" style={{ color: "#FF6B35" }}>\u20B1{total}</span></p>
+                  <p className="text-center text-sm font-medium" style={{ color: "#1B2A4A" }}>Pay: <span className="font-bold" style={{ color: "#FF6B35" }}>₱{total}</span></p>
                   <p className="text-center text-xs mt-1" style={{ color: "#868E96" }}>Open GCash app &gt; Scan QR &gt; Enter exact amount</p>
                 </>
               )}
