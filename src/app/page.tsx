@@ -250,7 +250,7 @@ export default function Home() {
               <Shield size={28} strokeWidth={2.2} style={{ color: "#FF6B35" }} />
               <div className="leading-tight">
                 <span className="font-bold text-base sm:text-lg tracking-tight block">{APP_NAME}</span>
-                <span className="text-xs hidden sm:inline" style={{ color: "#868E96" }}>Certified Partner &middot; Genuine Licenses</span>
+                <span className="text-xs hidden sm:inline" style={{ color: "#868E96" }}>Remote Setup &middot; Same-Day Service</span>
               </div>
             </div>
           </div>
@@ -301,7 +301,7 @@ export default function Home() {
             <Shield size={28} strokeWidth={2.2} style={{ color: "#FF6B35" }} />
             <div className="leading-tight">
               <span className="font-bold text-base sm:text-lg tracking-tight block">{APP_NAME}</span>
-              <span className="text-xs hidden sm:inline" style={{ color: "#868E96" }}>Certified Partner &middot; Genuine Licenses</span>
+              <span className="text-xs hidden sm:inline" style={{ color: "#868E96" }}>Remote Setup &middot; Same-Day Service</span>
             </div>
           </div>
           <div className="flex items-center gap-3">
@@ -309,7 +309,7 @@ export default function Home() {
               <span className="w-2 h-2 rounded-full animate-pulse" style={{ backgroundColor: "#2B9348" }} /> Accepting Bookings
             </div>
             <div className="hidden md:flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full border" style={{ borderColor: "#DEE2E6", color: "#868E96", backgroundColor: "#fff" }}>
-              <Lock size={13} /> Microsoft Authorized Reseller
+              <Lock size={13} /> Independent IT Service
             </div>
           </div>
         </div>
@@ -553,7 +553,7 @@ export default function Home() {
             </motion.div>
 
             <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium" style={{ color: "#868E96" }}>
-              <span className="inline-flex items-center gap-1.5"><Shield size={14} style={{ color: "#FF6B35" }} />Microsoft Authorized Reseller</span>
+              <span className="inline-flex items-center gap-1.5"><Shield size={14} style={{ color: "#FF6B35" }} />Independent IT Service</span>
               <span className="inline-flex items-center gap-1.5"><Lock size={14} style={{ color: "#FF6B35" }} />SSL Encrypted</span>
               <span className="inline-flex items-center gap-1.5"><Fingerprint size={14} style={{ color: "#FF6B35" }} />CAPTCHA Protected</span>
               <span className="inline-flex items-center gap-1.5"><Monitor size={14} style={{ color: "#FF6B35" }} />Live AnyDesk Session</span>
@@ -565,7 +565,7 @@ export default function Home() {
 
       <footer className="border-t mt-auto" style={{ borderColor: "#DEE2E6", backgroundColor: "#fff" }}>
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style={{ color: "#868E96" }}>
-          <span>&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> {APP_NAME}. All rights reserved.</span>
+          <span>&copy; <span suppressHydrationWarning>{new Date().getFullYear()}</span> {APP_NAME}. All rights reserved. Independent service, not affiliated with or endorsed by Microsoft.</span>
           <div className="flex gap-4">
             <a href="/privacy" className="hover:underline" style={{ color: "#868E96" }}>Privacy Policy</a>
             <a href="/terms" className="hover:underline" style={{ color: "#868E96" }}>Terms of Service</a>

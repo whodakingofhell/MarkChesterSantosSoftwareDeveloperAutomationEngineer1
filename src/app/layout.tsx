@@ -18,12 +18,11 @@ export const metadata: Metadata = {
     template: "%s — LicenseDesk",
   },
   description:
-    "Book genuine Windows and Microsoft Office activation service. Certified Microsoft Authorized Reseller in the Philippines. Remote setup via AnyDesk, same-day service.",
+    "Book genuine Windows and Microsoft Office activation service. Independent IT service in the Philippines. Remote setup via AnyDesk, same-day service.",
   keywords: [
     "Windows activation",
     "Microsoft Office activation",
     "Microsoft 365",
-    "certified reseller",
     "IT services Philippines",
     "LicenseDesk",
     "AnyDesk remote support",
@@ -36,13 +35,13 @@ export const metadata: Metadata = {
     siteName: "LicenseDesk",
     title: "LicenseDesk — Genuine Windows & Office Activation",
     description:
-      "Book genuine Windows and Microsoft Office activation. Certified Microsoft Authorized Reseller. Remote AnyDesk setup, same-day service.",
+      "Book genuine Windows and Microsoft Office activation. Independent IT service. Remote AnyDesk setup, same-day service.",
   },
   twitter: {
     card: "summary_large_image",
     title: "LicenseDesk — Genuine Windows & Office Activation",
     description:
-      "Book genuine Windows and Microsoft Office activation. Certified Microsoft Authorized Reseller.",
+      "Book genuine Windows and Microsoft Office activation. Independent IT service.",
   },
   robots: { index: true, follow: true },
 };
