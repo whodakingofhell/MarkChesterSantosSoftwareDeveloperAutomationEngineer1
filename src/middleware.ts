@@ -4,7 +4,6 @@ import type { NextRequest } from "next/server";
 const MAX_BODY_BYTES = 1024 * 64;
 
 export function middleware(request: NextRequest) {
-  const nonce = btoa(crypto.randomUUID());
   const response = NextResponse.next();
 
   response.headers.set("X-Content-Type-Options", "nosniff");
@@ -61,7 +60,7 @@ export function middleware(request: NextRequest) {
   const googleFonts = "fonts.googleapis.com fonts.gstatic.com";
   const csp = [
     `default-src 'self'`,
-    `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://${turnstileDomains}`,
+    `script-src 'self' 'unsafe-inline' https://${turnstileDomains}`,
     `style-src 'self' 'unsafe-inline' https://${googleFonts}`,
     `img-src 'self' data: blob:`,
     `font-src 'self' https://${googleFonts}`,
